@@ -1,8 +1,42 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '@/views/HomeView.vue'
+import MoviesView from '@/views/MoviesView.vue'
+import WatchlistView from '@/views/WatchlistView.vue'
+import FavoritesView from '@/views/FavoritesView.vue'
+import AboutView from '@/views/AboutView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: HomeView,
+    },
+    {
+      path: '/filmy',
+      name: 'movies',
+      component: MoviesView,
+    },
+    {
+      path: '/watchlist',
+      name: 'watchlist',
+      component: WatchlistView,
+    },
+    {
+      path: '/oblubene',
+      name: 'favorites',
+      component: FavoritesView,
+    },
+    {
+      path: '/o-nas',
+      name: 'about',
+      component: AboutView,
+    },
+  ],
+  scrollBehavior() {
+    return { top: 0 }
+  },
 })
 
 export default router
