@@ -9,10 +9,7 @@
 
     <div class="empty-card">
       <h2>Tvoj watchlist je zatiaľ prázdny</h2>
-      <p>
-        V ďalšej fáze tu budeš môcť ukladať filmy jedným kliknutím a spravovať ich cez Pinia a
-        localStorage.
-      </p>
+      <p>Pridaj si sem filmy z katalógu, ktoré si chceš pozrieť neskôr.</p>
       <RouterLink to="/filmy" class="btn btn-primary">Prejsť na filmy</RouterLink>
     </div>
   </section>

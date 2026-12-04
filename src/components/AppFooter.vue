@@ -41,17 +41,16 @@ const currentYear = new Date().getFullYear()
         </div>
 
         <div class="footer__col">
-          <h3 class="footer__heading">O aplikácii</h3>
+          <h3 class="footer__heading">Kontakt</h3>
           <p class="footer__note">
-            Semestrálny projekt z predmetu Frontendové technológie vytvorený vo Vue 3 s dôrazom na
-            čistý dizajn a responzivitu.
+            Máš tip na film, ktorý by v katalógu nemal chýbať? Ozvi sa nám na
+            info@moviebox.sk.
           </p>
         </div>
       </div>
 
       <div class="footer__bottom">
         <p>© {{ currentYear }} MovieBox. Všetky práva vyhradené.</p>
-        <p class="footer__tech">Vue 3 · Vue Router · Pinia</p>
       </div>
     </div>
   </footer>

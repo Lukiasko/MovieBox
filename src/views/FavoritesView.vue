@@ -9,10 +9,7 @@
 
     <div class="empty-card">
       <h2>Zatiaľ nemáš žiadne obľúbené filmy</h2>
-      <p>
-        Keď doplníme stavovú logiku v Pinia, všetky označené obľúbené filmy sa ti uložia priamo do
-        prehliadača.
-      </p>
+      <p>Označ si filmy, ktoré sa ti páčili, a nájdeš ich tu všetky na jednom mieste.</p>
       <RouterLink to="/filmy" class="btn btn-primary">Vybrať filmy</RouterLink>
     </div>
   </section>
