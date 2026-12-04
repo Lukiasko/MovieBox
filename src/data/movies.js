@@ -197,6 +197,5 @@ export const movies = [
 
 export const popularMovies = movies.filter((movie) => movie.isPopular)
 export const topRatedMovies = movies
-  .filter((movie) => movie.isTopRated && movie.id !== 3)
-  .concat(movies.find((movie) => movie.id === 3))
+  .filter((movie) => movie.isTopRated && !movie.isPopular)
   .sort((a, b) => b.rating - a.rating)
