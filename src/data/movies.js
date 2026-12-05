@@ -30,7 +30,8 @@ export const movies = [
     description:
       'Príbeh amerického teoretického fyzika J. Roberta Oppenheimera a jeho kľúčovej úlohy pri vývoji prvej atómovej bomby v rámci projektu Manhattan.',
     poster: 'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/uYPbbksJxIg',
     isPopular: true,
     isTopRated: false,
   },
