@@ -1,16 +1,18 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-
-const navLinks = [
-  { name: 'Domov', to: '/' },
-  { name: 'Filmy', to: '/filmy' },
-  { name: 'Watchlist', to: '/watchlist' },
-  { name: 'Obľúbené', to: '/oblubene' },
-  { name: 'O nás', to: '/o-nas' },
-]
+import { useUserMoviesStore } from '@/stores/userMovies'
 
 const route = useRoute()
+const userMoviesStore = useUserMoviesStore()
+
+const navLinks = computed(() => [
+  { name: 'Domov', to: '/', count: 0 },
+  { name: 'Filmy', to: '/filmy', count: 0 },
+  { name: 'Watchlist', to: '/watchlist', count: userMoviesStore.watchlistIds.length },
+  { name: 'Obľúbené', to: '/oblubene', count: userMoviesStore.favoriteIds.length },
+  { name: 'O nás', to: '/o-nas', count: 0 },
+])
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
@@ -61,6 +63,7 @@ onUnmounted(() => {
           exact-active-class="nav-link--active"
         >
           {{ link.name }}
+          <span v-if="link.count > 0" class="nav-badge">{{ link.count }}</span>
         </RouterLink>
       </nav>
 
@@ -100,7 +103,8 @@ onUnmounted(() => {
             class="nav-mobile__link"
             exact-active-class="nav-mobile__link--active"
           >
-            {{ link.name }}
+            <span>{{ link.name }}</span>
+            <span v-if="link.count > 0" class="nav-badge">{{ link.count }}</span>
           </RouterLink>
         </div>
       </nav>
@@ -174,11 +178,29 @@ onUnmounted(() => {
 
 .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 0;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text-secondary);
   transition: color 0.2s var(--ease-out);
+}
+
+.nav-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: rgba(229, 9, 20, 0.18);
+  color: #ff6b72;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .nav-link:hover {
@@ -231,6 +253,9 @@ onUnmounted(() => {
 }
 
 .nav-mobile__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.95rem;

@@ -1,10 +1,16 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { useUserMoviesStore } from '@/stores/userMovies'
+
+const props = defineProps({
   movie: {
     type: Object,
     required: true,
   },
 })
+
+const userMoviesStore = useUserMoviesStore()
+const isInWatchlist = computed(() => userMoviesStore.isInWatchlist(props.movie.id))
 </script>
 
 <template>
@@ -49,14 +55,36 @@ defineProps({
         </p>
 
         <div class="hero__actions">
-          <RouterLink to="/filmy" class="btn btn-primary">
+          <RouterLink :to="`/film/${movie.id}`" class="btn btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5.5V18.5L18.5 12L8 5.5Z" />
             </svg>
-            Preskúmať filmy
+            Detail filmu
           </RouterLink>
-          <RouterLink to="/watchlist" class="btn btn-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            :class="{ 'hero__btn-saved': isInWatchlist }"
+            :aria-pressed="isInWatchlist"
+            @click="userMoviesStore.toggleWatchlist(movie.id)"
+          >
+            <svg
+              v-if="isInWatchlist"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12.5L9.5 17L19 7.5"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M12 5V19M5 12H19"
                 stroke="currentColor"
@@ -64,8 +92,8 @@ defineProps({
                 stroke-linecap="round"
               />
             </svg>
-            Do watchlistu
-          </RouterLink>
+            {{ isInWatchlist ? 'Pridané do Watchlistu' : 'Do watchlistu' }}
+          </button>
         </div>
       </div>
     </div>
@@ -215,6 +243,17 @@ defineProps({
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+
+.hero__btn-saved {
+  background-color: rgba(245, 197, 24, 0.14);
+  border-color: rgba(245, 197, 24, 0.5);
+  color: var(--rating-gold);
+}
+
+.hero__btn-saved:hover {
+  background-color: rgba(245, 197, 24, 0.22);
+  border-color: rgba(245, 197, 24, 0.7);
 }
 
 @media (max-width: 768px) {

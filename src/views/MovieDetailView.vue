@@ -2,9 +2,11 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { movies } from '@/data/movies'
+import { useUserMoviesStore } from '@/stores/userMovies'
 import TrailerModal from '@/components/TrailerModal.vue'
 
 const route = useRoute()
+const userMoviesStore = useUserMoviesStore()
 const isTrailerOpen = ref(false)
 
 const movie = computed(() => {
@@ -13,6 +15,10 @@ const movie = computed(() => {
 })
 
 const hasTrailer = computed(() => Boolean(movie.value?.trailerUrl))
+const isFavorite = computed(() => (movie.value ? userMoviesStore.isFavorite(movie.value.id) : false))
+const isInWatchlist = computed(() =>
+  movie.value ? userMoviesStore.isInWatchlist(movie.value.id) : false,
+)
 
 function openTrailer() {
   if (hasTrailer.value) {
@@ -109,8 +115,20 @@ watch(
               Prehrať trailer
             </button>
 
-            <button type="button" class="btn btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              :class="{ 'btn-saved-favorite': isFavorite }"
+              :aria-pressed="isFavorite"
+              @click="userMoviesStore.toggleFavorite(movie.id)"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                :fill="isFavorite ? 'currentColor' : 'none'"
+                aria-hidden="true"
+              >
                 <path
                   d="M12 20.25C12 20.25 4.5 15.2 4.5 9.5C4.5 6.8 6.6 4.75 9.2 4.75C10.75 4.75 11.65 5.5 12 6.2C12.35 5.5 13.25 4.75 14.8 4.75C17.4 4.75 19.5 6.8 19.5 9.5C19.5 15.2 12 20.25 12 20.25Z"
                   stroke="currentColor"
@@ -119,11 +137,23 @@ watch(
                   stroke-linejoin="round"
                 />
               </svg>
-              Pridať do obľúbených
+              {{ isFavorite ? 'Pridané do obľúbených' : 'Pridať do obľúbených' }}
             </button>
 
-            <button type="button" class="btn btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              :class="{ 'btn-saved-watchlist': isInWatchlist }"
+              :aria-pressed="isInWatchlist"
+              @click="userMoviesStore.toggleWatchlist(movie.id)"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                :fill="isInWatchlist ? 'currentColor' : 'none'"
+                aria-hidden="true"
+              >
                 <path
                   d="M6.5 4.75H17.5C18.05 4.75 18.5 5.2 18.5 5.75V20L12 16.2L5.5 20V5.75C5.5 5.2 5.95 4.75 6.5 4.75Z"
                   stroke="currentColor"
@@ -132,7 +162,7 @@ watch(
                   stroke-linejoin="round"
                 />
               </svg>
-              Pridať do Watchlistu
+              {{ isInWatchlist ? 'Pridané do Watchlistu' : 'Pridať do Watchlistu' }}
             </button>
           </div>
         </div>
@@ -373,6 +403,28 @@ watch(
 
 .btn-disabled:hover {
   background-color: var(--accent);
+}
+
+.btn-saved-favorite {
+  background-color: rgba(229, 9, 20, 0.16);
+  border-color: rgba(229, 9, 20, 0.55);
+  color: #ff4d57;
+}
+
+.btn-saved-favorite:hover {
+  background-color: rgba(229, 9, 20, 0.24);
+  border-color: rgba(229, 9, 20, 0.75);
+}
+
+.btn-saved-watchlist {
+  background-color: rgba(245, 197, 24, 0.14);
+  border-color: rgba(245, 197, 24, 0.5);
+  color: var(--rating-gold);
+}
+
+.btn-saved-watchlist:hover {
+  background-color: rgba(245, 197, 24, 0.22);
+  border-color: rgba(245, 197, 24, 0.7);
 }
 
 .not-found {
