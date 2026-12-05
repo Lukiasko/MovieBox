@@ -48,6 +48,7 @@ export const movies = [
       'Skupina astronautov sa vydáva cez novootvorenú červiu dieru v snahe nájsť pre ľudstvo nový domov v hlbokom vesmíre.',
     poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
     backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/zSWdZVtXT7E',
     isPopular: true,
     isTopRated: true,
   },
@@ -63,7 +64,8 @@ export const movies = [
     description:
       'Mladý policajt K odhalí dlho pochované tajomstvo, ktoré môže uvrhnúť zvyšky spoločnosti do úplného chaosu.',
     poster: 'https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/ilRyazdMJwN05exqhwK4tMKBYZs.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/gCcx85zbxz4',
     isPopular: true,
     isTopRated: false,
   },
@@ -79,7 +81,8 @@ export const movies = [
     description:
       'Dom Cobb je skúsený zlodej, ktorý dokáže kradnúť cenné tajomstvá priamo z podvedomia ľudí počas ich snov.',
     poster: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/YoHD9XEInc0',
     isPopular: true,
     isTopRated: false,
   },
@@ -95,7 +98,8 @@ export const movies = [
     description:
       'Chudobná rodina Kimovcov sa postupne zamestná v dome zámožnej rodiny Parkovcov, no ich dokonalý plán sa vymkne spod kontroly.',
     poster: 'https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/5xH0HfJHsaY',
     isPopular: true,
     isTopRated: false,
   },
@@ -111,7 +115,8 @@ export const movies = [
     description:
       'Bankár Andy Dufresne je nespravodlivo odsúdený na doživotie. Vo väznici Shawshank si postupne vybuduje silné priateľstvo a nádej na slobodu.',
     poster: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/zfbjgQE1uSd9wiPTX4VzsLi0rGG.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/PLl99DlL6b4',
     isPopular: false,
     isTopRated: true,
   },
@@ -127,7 +132,8 @@ export const movies = [
     description:
       'Starnúci patriarcha newyorskej mafiánskej dynastie odovzdáva kontrolu nad svojím impériom svojmu najmladšiemu synovi Michaelovi.',
     poster: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/tmU7GeKVybMWFButWEGl2M4GeiP.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/sY1S34973zA',
     isPopular: false,
     isTopRated: true,
   },
@@ -143,7 +149,8 @@ export const movies = [
     description:
       'Batman, poručík Gordon a prokurátor Harvey Dent spoja sily proti nevyspytateľnému Jokerovi, ktorý uvrhne Gotham do anarchie.',
     poster: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/dqK9Hag1054tghRQSqLSfrkvQnA.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/EXeTwQWrcwY',
     isPopular: false,
     isTopRated: true,
   },
@@ -159,7 +166,8 @@ export const movies = [
     description:
       'Prepletené príbehy dvoch nájomných zabijakov, boxera, gangstra a jeho manželky v Los Angeles plnom čierneho humoru.',
     poster: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/s7EdQ4FqbhY',
     isPopular: false,
     isTopRated: true,
   },
@@ -175,7 +183,8 @@ export const movies = [
     description:
       'Nespavosťou trpiaci úradník a charizmatický predajca mydla Tyler Durden založia tajný klub, ktorý prerastie v niečo omnoho väčšie.',
     poster: 'https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/hZkgoQYus5vegHoetLkCJzb17zJ.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/SUXWAEX2jlg',
     isPopular: false,
     isTopRated: true,
   },
@@ -191,7 +200,8 @@ export const movies = [
     description:
       'Počítačový hacker Neo zistí šokujúcu pravdu o realite, v ktorej žije, a pridá sa k vzbure proti strojom ovládajúcim ľudstvo.',
     poster: 'https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',
-    backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/w1280/icmmSD4vTTDKOq2vvdulafOGw93.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/vKQi3bBA1y8',
     isPopular: false,
     isTopRated: true,
   },
