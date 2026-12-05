@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-  <article class="movie-card">
+  <RouterLink :to="`/film/${movie.id}`" class="movie-card">
     <div class="movie-card__poster-wrap">
       <img
         :src="movie.poster"
@@ -40,7 +40,7 @@ defineProps({
         <span>{{ movie.genres.slice(0, 2).join(', ') }}</span>
       </p>
     </div>
-  </article>
+  </RouterLink>
 </template>
 
 <style scoped>

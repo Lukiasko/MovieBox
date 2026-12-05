@@ -4,6 +4,7 @@ import MoviesView from '@/views/MoviesView.vue'
 import WatchlistView from '@/views/WatchlistView.vue'
 import FavoritesView from '@/views/FavoritesView.vue'
 import AboutView from '@/views/AboutView.vue'
+import MovieDetailView from '@/views/MovieDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,6 +18,11 @@ const router = createRouter({
       path: '/filmy',
       name: 'movies',
       component: MoviesView,
+    },
+    {
+      path: '/film/:id',
+      name: 'movie-detail',
+      component: MovieDetailView,
     },
     {
       path: '/watchlist',

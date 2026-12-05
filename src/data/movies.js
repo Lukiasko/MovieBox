@@ -11,6 +11,7 @@ export const featuredMovie = {
     'Paul Atreides sa spojí s Chani a Fremenmi, aby sa vydal na cestu pomsty proti sprisahancom, ktorí zničili jeho rodinu. Stojí pred voľbou medzi láskou svojho života a osudom známeho vesmíru.',
   poster: 'https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg',
   backdrop: 'https://image.tmdb.org/t/p/w1280/uhUO7vQQKvCTfQWubOt5MAKokbL.jpg',
+  trailerUrl: 'https://www.youtube.com/embed/Way9Dexny3w',
   isPopular: true,
   isTopRated: false,
 }
