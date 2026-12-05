@@ -5,17 +5,31 @@ import SearchBar from '@/components/SearchBar.vue'
 import { movies } from '@/data/movies'
 
 const searchQuery = ref('')
+const selectedGenre = ref('')
+
+const genres = [...new Set(movies.flatMap((movie) => movie.genres))]
+
+const hasActiveFilters = computed(() => Boolean(searchQuery.value.trim() || selectedGenre.value))
 
 const filteredMovies = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
-  if (!query) return movies
 
-  return movies.filter(
-    (movie) =>
+  return movies.filter((movie) => {
+    const matchesSearch =
+      !query ||
       movie.title.toLowerCase().includes(query) ||
-      movie.originalTitle.toLowerCase().includes(query),
-  )
+      movie.originalTitle.toLowerCase().includes(query)
+
+    const matchesGenre = !selectedGenre.value || movie.genres.includes(selectedGenre.value)
+
+    return matchesSearch && matchesGenre
+  })
 })
+
+function resetFilters() {
+  searchQuery.value = ''
+  selectedGenre.value = ''
+}
 </script>
 
 <template>
@@ -29,20 +43,61 @@ const filteredMovies = computed(() => {
 
         <SearchBar v-model="searchQuery" />
       </div>
+
+      <div class="filters-bar">
+        <div class="genre-list" role="group" aria-label="Filter podľa žánru">
+          <button
+            type="button"
+            class="genre-btn"
+            :class="{ 'genre-btn--active': selectedGenre === '' }"
+            @click="selectedGenre = ''"
+          >
+            Všetky
+          </button>
+
+          <button
+            v-for="genre in genres"
+            :key="genre"
+            type="button"
+            class="genre-btn"
+            :class="{ 'genre-btn--active': selectedGenre === genre }"
+            @click="selectedGenre = genre"
+          >
+            {{ genre }}
+          </button>
+        </div>
+
+        <button
+          v-if="hasActiveFilters"
+          type="button"
+          class="clear-filters-btn"
+          @click="resetFilters"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          Vymazať filtre
+        </button>
+      </div>
     </div>
 
     <MovieSection
       v-if="filteredMovies.length > 0"
-      :title="searchQuery.trim() ? `Výsledky vyhľadávania (${filteredMovies.length})` : 'Všetky filmy'"
+      :title="hasActiveFilters ? `Nájdené filmy (${filteredMovies.length})` : 'Všetky filmy'"
       :movies="filteredMovies"
     />
 
     <div v-else class="container no-results-wrap">
       <div class="no-results">
         <h2>Žiadne filmy sa nenašli</h2>
-        <p>Pre výraz „{{ searchQuery }}“ sme nenašli žiadny film.</p>
-        <button type="button" class="btn btn-secondary" @click="searchQuery = ''">
-          Zrušiť vyhľadávanie
+        <p>Skús upraviť hľadaný názov alebo vybrať iný žáner.</p>
+        <button type="button" class="btn btn-secondary" @click="resetFilters">
+          Vymazať všetky filtre
         </button>
       </div>
     </div>
@@ -76,6 +131,76 @@ const filteredMovies = computed(() => {
 .page-subtitle {
   color: var(--text-secondary);
   font-size: 0.95rem;
+}
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genre-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.genre-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.genre-btn--active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.genre-btn--active:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.clear-filters-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.clear-filters-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .no-results-wrap {
