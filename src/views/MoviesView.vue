@@ -1,9 +1,11 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import MovieSection from '@/components/MovieSection.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import { movies } from '@/data/movies'
 
+const router = useRouter()
 const searchQuery = ref('')
 const selectedGenre = ref('')
 
@@ -30,6 +32,13 @@ function resetFilters() {
   searchQuery.value = ''
   selectedGenre.value = ''
 }
+
+function openRandomMovie() {
+  const list = filteredMovies.value.length > 0 ? filteredMovies.value : movies
+  const randomIndex = Math.floor(Math.random() * list.length)
+  const randomMovie = list[randomIndex]
+  router.push(`/film/${randomMovie.id}`)
+}
 </script>
 
 <template>
@@ -41,7 +50,26 @@ function resetFilters() {
           <p class="page-subtitle">Prehľad všetkých dostupných titulov v databáze MovieBox.</p>
         </div>
 
-        <SearchBar v-model="searchQuery" />
+        <div class="page-header__controls">
+          <SearchBar v-model="searchQuery" />
+          <button
+            type="button"
+            class="btn btn-secondary random-btn"
+            title="Nevieš, čo pozerať?"
+            @click="openRandomMovie"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M16 3H21V8M4 20L21 3M21 16V21H16M15 15L21 21M4 4L9 9"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Náhodný film
+          </button>
+        </div>
       </div>
 
       <div class="filters-bar">
@@ -119,6 +147,21 @@ function resetFilters() {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
+}
+
+.page-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 610px;
+  justify-content: flex-end;
+}
+
+.random-btn {
+  height: 46px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .page-title {
@@ -232,6 +275,18 @@ function resetFilters() {
 
 @media (max-width: 820px) {
   .page-header__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header__controls {
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .page-header__controls {
     flex-direction: column;
     align-items: stretch;
   }
