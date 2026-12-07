@@ -120,17 +120,14 @@ onUnmounted(() => {
   right: 0;
   z-index: 100;
   background: linear-gradient(180deg, rgba(11, 11, 15, 0.85) 0%, rgba(11, 11, 15, 0) 100%);
-  border-bottom: 1px solid transparent;
   transition:
     background-color 0.25s var(--ease-out),
-    border-color 0.25s var(--ease-out),
     backdrop-filter 0.25s var(--ease-out);
 }
 
 .navbar--scrolled {
   background: rgba(11, 11, 15, 0.92);
   backdrop-filter: blur(14px);
-  border-bottom-color: var(--border-subtle);
 }
 
 .navbar__inner {
