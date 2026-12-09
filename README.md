@@ -1,5 +1,8 @@
 # MovieBox
 
+# Github Pages:
+https://lukiasko.github.io/MovieBox/#/
+
 This template should help get you started developing with Vue 3 in Vite.
 
 ## Recommended IDE Setup
