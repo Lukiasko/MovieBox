@@ -87,11 +87,18 @@ watch(
             <span>{{ movie.duration }}</span>
           </div>
 
-          <ul class="detail-genres" aria-label="Žánre">
-            <li v-for="genre in movie.genres" :key="genre" class="detail-genre">
+          <div class="detail-genres" aria-label="Žánre">
+            <v-chip
+              v-for="genre in movie.genres"
+              :key="genre"
+              variant="outlined"
+              size="small"
+              rounded="lg"
+              class="detail-genre"
+            >
               {{ genre }}
-            </li>
-          </ul>
+            </v-chip>
+          </div>
 
           <p class="detail-description">{{ movie.description }}</p>
 
@@ -352,10 +359,8 @@ watch(
 }
 
 .detail-genre {
-  padding: 5px 12px;
-  border-radius: var(--radius-sm);
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  border-color: var(--border-subtle);
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-primary);

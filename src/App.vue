@@ -4,13 +4,15 @@ import AppFooter from '@/components/AppFooter.vue'
 </script>
 
 <template>
-  <div class="app-shell">
-    <AppNavbar />
-    <main class="app-main">
-      <RouterView />
-    </main>
-    <AppFooter />
-  </div>
+  <v-app>
+    <div class="app-shell">
+      <AppNavbar />
+      <main class="app-main">
+        <RouterView />
+      </main>
+      <AppFooter />
+    </div>
+  </v-app>
 </template>
 
 <style scoped>

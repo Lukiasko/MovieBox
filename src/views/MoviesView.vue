@@ -74,25 +74,27 @@ function openRandomMovie() {
 
       <div class="filters-bar">
         <div class="genre-list" role="group" aria-label="Filter podľa žánru">
-          <button
-            type="button"
-            class="genre-btn"
-            :class="{ 'genre-btn--active': selectedGenre === '' }"
+          <v-chip
+            :color="selectedGenre === '' ? 'primary' : undefined"
+            :variant="selectedGenre === '' ? 'flat' : 'outlined'"
+            rounded="lg"
+            class="genre-chip"
             @click="selectedGenre = ''"
           >
             Všetky
-          </button>
+          </v-chip>
 
-          <button
+          <v-chip
             v-for="genre in genres"
             :key="genre"
-            type="button"
-            class="genre-btn"
-            :class="{ 'genre-btn--active': selectedGenre === genre }"
+            :color="selectedGenre === genre ? 'primary' : undefined"
+            :variant="selectedGenre === genre ? 'flat' : 'outlined'"
+            rounded="lg"
+            class="genre-chip"
             @click="selectedGenre = genre"
           >
             {{ genre }}
-          </button>
+          </v-chip>
         </div>
 
         <button
@@ -193,35 +195,11 @@ function openRandomMovie() {
   gap: 8px;
 }
 
-.genre-btn {
-  padding: 7px 14px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+.genre-chip {
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  transition:
-    background-color 0.2s var(--ease-out),
-    border-color 0.2s var(--ease-out),
-    color 0.2s var(--ease-out);
-}
-
-.genre-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-.genre-btn--active {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-.genre-btn--active:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #ffffff;
+  border-color: var(--border-subtle);
+  cursor: pointer;
 }
 
 .clear-filters-btn {

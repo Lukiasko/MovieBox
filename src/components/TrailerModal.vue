@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   isOpen: {
@@ -24,96 +24,57 @@ const embedUrl = computed(() => {
   return `${props.trailerUrl}${separator}autoplay=1`
 })
 
-function handleKeydown(event) {
-  if (event.key === 'Escape' && props.isOpen) {
+function handleDialogUpdate(value) {
+  if (!value) {
     emit('close')
   }
 }
-
-watch(
-  () => props.isOpen,
-  (open) => {
-    document.body.style.overflow = open ? 'hidden' : ''
-  },
-)
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-  document.body.style.overflow = ''
-})
 </script>
 
 <template>
-  <Teleport to="body">
-    <Transition name="modal-fade">
-      <div
-        v-if="isOpen && embedUrl"
-        class="modal-backdrop"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="`Trailer — ${title}`"
-        @click.self="emit('close')"
-      >
-        <div class="modal-dialog">
-          <div class="modal-header">
-            <h2 class="modal-title">{{ title }} — Trailer</h2>
-            <button
-              type="button"
-              class="modal-close"
-              aria-label="Zavrieť trailer"
-              @click="emit('close')"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M6 6L18 18M18 6L6 18"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <div class="modal-video">
-            <iframe
-              :src="embedUrl"
-              :title="`Trailer filmu ${title}`"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
+  <v-dialog
+    :model-value="isOpen && Boolean(embedUrl)"
+    max-width="920"
+    @update:model-value="handleDialogUpdate"
+  >
+    <v-card class="modal-card" rounded="lg">
+      <div class="modal-header">
+        <h2 class="modal-title">{{ title }} — Trailer</h2>
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Zavrieť trailer"
+          @click="emit('close')"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
       </div>
-    </Transition>
-  </Teleport>
+
+      <div v-if="isOpen && embedUrl" class="modal-video">
+        <iframe
+          :src="embedUrl"
+          :title="`Trailer filmu ${title}`"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </v-card>
+  </v-dialog>
 </template>
 
 <style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: rgba(5, 5, 8, 0.86);
-  backdrop-filter: blur(8px);
-}
-
-.modal-dialog {
-  width: 100%;
-  max-width: 920px;
+.modal-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 .modal-header {
@@ -166,21 +127,7 @@ onUnmounted(() => {
   height: 100%;
 }
 
-.modal-fade-enter-active,
-.modal-fade-leave-active {
-  transition: opacity 0.2s var(--ease-out);
-}
-
-.modal-fade-enter-from,
-.modal-fade-leave-to {
-  opacity: 0;
-}
-
 @media (max-width: 640px) {
-  .modal-backdrop {
-    padding: 12px;
-  }
-
   .modal-header {
     padding: 12px 14px;
   }
